@@ -9,8 +9,6 @@ import uvloop
 import asyncio
 from asyncio import AbstractEventLoop
 import logging
-from opentelemetry.metrics import get_meter_provider
-from opentelemetry.trace import get_tracer_provider
 
 if TYPE_CHECKING:
 

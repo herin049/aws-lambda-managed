@@ -9,6 +9,11 @@ receivers:
     types: ["platform"]
     log_report: true
 
+processors:
+  batch:
+    timeout: 5000ms
+    send_batch_size: 1024
+
 exporters:
   otlphttp/grafana:
     endpoint: "${env:GRAFANA_OTLP_ENDPOINT}"
@@ -24,10 +29,13 @@ service:
   pipelines:
     traces:
       receivers: [otlp, telemetryapi]
+      processors: [batch]
       exporters: [debug, otlphttp/grafana]
     metrics:
       receivers: [otlp]
+      processors: [batch]
       exporters: [debug, otlphttp/grafana]
     logs:
       receivers: [otlp, telemetryapi]
+      processors: [batch]
       exporters: [debug, otlphttp/grafana]
